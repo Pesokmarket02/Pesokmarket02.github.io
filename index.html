@@ -112,6 +112,7 @@
 
     <nav>
         <a href="#catalog">Каталог</a>
+                <a href="#order">Заявка</a>
         <a href="#about">О нас</a>
         <a href="#delivery">Доставка</a>
         <a href="#contacts">Контакты</a>
@@ -167,19 +168,25 @@
     </section>
 
     <script>
+        <script>
         function sendOrder(event) {
             event.preventDefault();
             var name = document.getElementById('clientName').value;
             var phone = document.getElementById('clientPhone').value;
-            var text = 'Здравствуйте! Заявка с сайта Pesokmarket. Имя: ' + name + ', телефон: ' + phone;
-            window.location.href = 'https://wa.me/7XXXXXXXXXX?text=' + encodeURIComponent(text);
+            var confirmed = confirm('Перезвоним вам в течение 15 минут, ' + name + '! Нажмите ОК, чтобы позвонить нам прямо сейчас.');
+            if (confirmed) {
+                window.location.href = 'tel:+7126668784;
+            }
             return false;
         }
     </script>
 
+        
+    </script>
+
     <section id="contacts" class="contacts">
         <h2>Контакты</h2>
-        <p>Телефон: +7 (912)666 8784</p>
+        <p>Телефон: +7 (912) 666-87-84</p>
         <p>Часы работы: ежедневно с 8:00 до 20:00</p>
         <p>Email: pesokmarket96@gmail.com</p>
     </section>
@@ -190,3 +197,6 @@
 
 </body>
 </html>
+            <button type="submit" class="btn" style="border:none; cursor:pointer;">Позвонить сейчас</button>
+        <p>Оставьте номер — перезвоним в течение 15 минут. Или позвоните нам сразу.</p>
+        <p>Телефон: <a href="tel:+7126668784" style="color:#a06e1c; font-weight:bold;">+7 (912) 666-87-84</a></p>
