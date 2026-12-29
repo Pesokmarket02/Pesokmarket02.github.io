@@ -73,8 +73,13 @@ header p {
             background: #fff;
             border-radius: 12px;
             padding: 20px;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
-        }
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+        }.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.18);
+}
+
         .card h3 { margin-bottom: 8px; }
         .price {
             font-size: 1.3em;
