@@ -154,6 +154,28 @@
             <div class="feature">Взвешивание и документы на каждую машину</div>
         </div>
     </section>
+    <section id="order">
+        <h2>Оставить заявку</h2>
+        <p>Оставьте номер — перезвоним в течение 15 минут.</p>
+        <form onsubmit="return sendOrder(event)">
+            <input type="text" id="clientName" placeholder="Ваше имя" required
+                   style="width:100%; padding:12px; margin-bottom:10px; border:1px solid #ddd; border-radius:8px; font-size:1em;">
+            <input type="tel" id="clientPhone" placeholder="Ваш телефон" required
+                   style="width:100%; padding:12px; margin-bottom:10px; border:1px solid #ddd; border-radius:8px; font-size:1em;">
+            <button type="submit" class="btn" style="border:none; cursor:pointer;">Отправить заявку</button>
+        </form>
+    </section>
+
+    <script>
+        function sendOrder(event) {
+            event.preventDefault();
+            var name = document.getElementById('clientName').value;
+            var phone = document.getElementById('clientPhone').value;
+            var text = 'Здравствуйте! Заявка с сайта Pesokmarket. Имя: ' + name + ', телефон: ' + phone;
+            window.location.href = 'https://wa.me/7XXXXXXXXXX?text=' + encodeURIComponent(text);
+            return false;
+        }
+    </script>
 
     <section id="contacts" class="contacts">
         <h2>Контакты</h2>
@@ -163,7 +185,7 @@
     </section>
 
     <footer>
-        © 2026 Pesokmarket. Все права защищены.
+        © 2015 Pesokmarket. Все права защищены.
     </footer>
 
 </body>
